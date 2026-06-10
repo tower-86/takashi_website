@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Takashi — Sushi · Grill · Tapas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #CC77CC;
+      --gold-light: #EE88EE;
+      --bg: #FFFFFF;
+      --surface: #FAF5FA;
+      --surface2: #F2E8F2;
+      --text: #1C0F1C;
+      --muted: #8A6A8A;
+      --border: rgba(204, 119, 204, 0.18);
+      --radius: 2px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 5vw;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to right, rgba(255,255,255,1) 0%, rgba(255,255,255,1) 18%, rgba(255,255,255,0.55) 42%, rgba(255,255,255,0.45) 100%);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 2px 24px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255,255,255,0.8);
+      transition: background 0.4s;
+    }
+    nav.scrolled {
+      background: linear-gradient(to right, rgba(255,255,255,1) 0%, rgba(255,255,255,1) 18%, rgba(255,255,255,0.75) 42%, rgba(255,255,255,0.65) 100%);
+      box-shadow: 0 4px 32px rgba(0, 0, 0, 0.10), inset 0 1px 0 rgba(255,255,255,0.9);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 300;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      text-decoration: none;
+      text-transform: none;
+    }
+    .nav-logo em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.4rem;
+      list-style: none;
+      align-items: center;
+      flex: 1;
+      justify-content: center;
+    }
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      transition: color 0.2s, opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+    .nav-phone {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 640px;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 5vw 9vh;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0.22) 100%),
+        linear-gradient(to right, rgba(0,0,0,0.38) 0%, transparent 65%);
+      z-index: 1;
+    }
+    /* Decorative grid lines */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(204,119,204,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(204,119,204,0.06) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+    .hero-eyebrow span {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 36px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4rem, 9vw, 8rem);
+      font-weight: 300;
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      margin-bottom: 0.6rem;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-sub {
+      font-size: 0.78rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 2.4rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 2rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      border-radius: var(--radius);
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--bg);
+      font-weight: 500;
+    }
+    .btn-primary:hover { background: var(--gold-light); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(28,15,28,0.18);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 5vw;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+    }
+    .scroll-hint::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--muted), transparent);
+      animation: scrollLine 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%,100% { opacity: 0; transform: scaleY(0); transform-origin: top; }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1.1rem 0;
+      background: var(--surface);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      white-space: nowrap;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.8rem;
+      padding-right: 3.6rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .marquee-item .dot {
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── SECTION COMMONS ── */
+    section { padding: 9rem 5vw; }
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 28px; height: 1px;
+      background: var(--gold);
+    }
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+    h2 em { font-style: italic; color: var(--gold); }
+    h3 em { font-style: italic; color: var(--gold); }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6vw;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .about-text h2 { margin-bottom: 1.6rem; }
+    .about-text p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.85;
+      margin-bottom: 1.2rem;
+    }
+    .about-text p:last-of-type { margin-bottom: 2rem; }
+    .kanji-block {
+      display: flex;
+      gap: 2rem;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-top: 2.4rem;
+    }
+    .kanji-item { text-align: center; }
+    .kanji-char {
+      font-size: 2.8rem;
+      line-height: 1;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+    .kanji-meaning {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-img-frame {
+      aspect-ratio: 4/5;
+      background: var(--surface2);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      box-shadow:
+        0 24px 60px rgba(0,0,0,0.14),
+        0 0 0 4px #fff,
+        0 0 0 5px rgba(204,119,204,0.25);
+    }
+    .about-img-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: contrast(1.06) brightness(1.02) saturate(1.08);
+      transition: transform 0.7s ease;
+    }
+    .about-img-frame:hover img {
+      transform: scale(1.04);
+    }
+    .about-img-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to top, rgba(204,119,204,0.22) 0%, transparent 45%),
+        linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, transparent 30%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    /* Fallback placeholder */
+    .img-placeholder {
+      width: 100%; height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--surface2) 0%, #E8D8E8 100%);
+      color: var(--muted);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .about-accent {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      width: 55%;
+      aspect-ratio: 1;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      z-index: -1;
+    }
+    .byow-badge {
+      position: absolute;
+      top: 1.5rem;
+      right: -1rem;
+      background: var(--gold);
+      color: var(--bg);
+      padding: 0.7rem 1.1rem;
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 500;
+      writing-mode: vertical-lr;
+      text-orientation: mixed;
+    }
+
+    /* ── STATS ── */
+    .stats-section {
+      padding: 5rem 5vw;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .stat-card {
+      padding: 2.4rem 2rem;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat-card:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.2rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── MENU CATEGORIES ── */
+    .menu-section { background: var(--bg); padding-bottom: 3rem; }
+    .menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3.5rem;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .menu-header h2 { max-width: 380px; }
+    .menu-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      max-width: 1200px;
+      margin: 0 auto 3rem;
+    }
+    .menu-card {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--surface2);
+      text-decoration: none;
+      display: block;
+    }
+    .menu-card-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 30%, rgba(28,8,28,0.88) 100%);
+      z-index: 1;
+      transition: opacity 0.3s;
+    }
+    .menu-card:hover .menu-card-bg { opacity: 0.6; }
+    .menu-card-img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.6s ease;
+    }
+    .menu-card:hover .menu-card-img { transform: scale(1.06); }
+    .menu-card-content {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      z-index: 2;
+      padding: 2rem;
+    }
+    .menu-card-tag {
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .menu-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 300;
+      line-height: 1.1;
+      color: #fff;
+    }
+    .menu-card-desc {
+      font-size: 0.78rem;
+      color: rgba(242,232,242,0.72);
+      margin-top: 0.5rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, margin-top 0.3s;
+    }
+    .menu-card:hover .menu-card-desc { max-height: 4rem; }
+
+    /* Color overlays per card */
+    .menu-card:nth-child(1) .img-placeholder { background: linear-gradient(135deg, #2a0c2a 0%, #3d1840 100%); }
+    .menu-card:nth-child(2) .img-placeholder { background: linear-gradient(135deg, #1a0c2e 0%, #2d1850 100%); }
+    .menu-card:nth-child(3) .img-placeholder { background: linear-gradient(135deg, #280828 0%, #3a1038 100%); }
+
+
+    /* ── CATERING ── */
+    .catering-section {
+      background: var(--bg);
+      padding-top: 3rem;
+    }
+    .catering-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6vw;
+      align-items: center;
+    }
+    .catering-text h2 { margin-bottom: 1.6rem; }
+    .catering-text p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.85;
+      margin-bottom: 1.8rem;
+    }
+    .catering-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-bottom: 2.4rem;
+    }
+    .catering-features li {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .catering-features li::before {
+      content: '';
+      display: block;
+      width: 20px; height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .catering-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+    }
+    .catering-tile {
+      aspect-ratio: 1;
+      background: var(--surface2);
+      overflow: hidden;
+    }
+    .catering-tile:first-child {
+      grid-column: span 2;
+      aspect-ratio: 2/1;
+    }
+    .catering-tile img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.6s ease;
+    }
+    .catering-tile:hover img { transform: scale(1.05); }
+
+    /* ── HOURS & LOCATION ── */
+    .info-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .info-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6vw;
+    }
+    .info-block h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 300;
+      margin-bottom: 1.8rem;
+    }
+    .hours-table { width: 100%; border-collapse: collapse; }
+    .hours-table tr { border-bottom: 1px solid var(--border); }
+    .hours-table td {
+      padding: 0.6rem 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .hours-table td:last-child { text-align: right; color: var(--text); }
+    .hours-table tr.closed td { opacity: 0.4; }
+    .address-block {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+      align-items: center;
+    }
+    .address-line {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .address-icon {
+      width: 36px; height: 36px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+    .address-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+    .address-value {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ── IMAGE DIVIDER ── */
+    .img-divider {
+      position: relative;
+      height: 380px;
+      background: url('divider.jpg') center/cover no-repeat;
+      background-attachment: fixed;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .img-divider-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.35) 50%, rgba(0,0,0,0.55) 100%);
+    }
+    .img-divider-text {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      color: #fff;
+    }
+    .img-divider-text span {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .img-divider-text h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: #fff;
+    }
+    .img-divider-text h3 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    /* ── CONTACT ── */
+    .contact-section {
+      background: var(--bg);
+      padding-top: 4rem;
+    }
+    .contact-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .contact-inner h2 { margin-bottom: 1rem; }
+    .contact-inner p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 2.8rem;
+    }
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      text-align: left;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.85rem 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      border-radius: var(--radius);
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+    }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+    .form-group select option { background: #fff; color: var(--text); }
+    .form-submit { text-align: center; margin-top: 0.5rem; }
+
+    /* ── DELIVERY BADGES ── */
+    .delivery-strip {
+      padding: 3rem 5vw;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .delivery-text {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-right: 1rem;
+    }
+    .delivery-badge {
+      padding: 0.6rem 1.4rem;
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: 0.04em;
+    }
+    .delivery-badge.uber { border-color: #06c167; color: #06c167; }
+    .delivery-badge.doordash { border-color: #ff3008; color: #ff3008; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 4rem 5vw 2.5rem;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1.4fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .footer-brand .nav-logo {
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .footer-brand p {
+      font-size: 0.83rem;
+      color: var(--muted);
+      max-width: 280px;
+      line-height: 1.7;
+    }
+    .footer-col h4 {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      text-align: center;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+    .footer-col a {
+      font-size: 0.83rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-contact-icon {
+      width: 36px; height: 36px;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--gold);
+      background: var(--bg);
+    }
+    .footer-social-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.45rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .footer-social-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .social-links { display: flex; gap: 1rem; }
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px; height: 34px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      transition: all 0.2s;
+    }
+    .social-link:hover { border-color: var(--gold); color: var(--gold); }
+    .lang-toggle {
+      display: flex; align-items: center; gap: 0.35rem;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      transition: border-color 0.2s, color 0.2s;
+      flex-shrink: 0;
+    }
+    .lang-toggle:hover { border-color: var(--gold); color: var(--gold); }
+    .lang-flag { font-size: 1rem; line-height: 1; }
+
+    /* ── WHATSAPP FLOAT ── */
+    .wa-float {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 200;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .wa-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 28px rgba(37, 211, 102, 0.6);
+    }
+    .wa-float::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: rgba(37, 211, 102, 0.35);
+      animation: wa-pulse 2s ease-out infinite;
+    }
+    @keyframes wa-pulse {
+      0%   { transform: scale(1);   opacity: 0.8; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: none;
+    }
+    .fade-up:nth-child(2) { transition-delay: 0.1s; }
+    .fade-up:nth-child(3) { transition-delay: 0.2s; }
+    .fade-up:nth-child(4) { transition-delay: 0.3s; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      .about-grid, .catering-inner, .info-inner, .footer-top {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .menu-cards { grid-template-columns: 1fr; }
+      .menu-card { aspect-ratio: 4/3; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-card:nth-child(2) { border-right: none; }
+      .stat-card { border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); }
+      .nav-links { display: none; }
+
+      /* hero */
+      .hero-content { text-align: center; }
+      .hero-eyebrow { justify-content: center; }
+      .hero-actions { justify-content: center; }
+
+      /* about */
+      .about-text { text-align: center; }
+      .about-text .btn { align-self: center; }
+      .section-label { justify-content: center; }
+      .kanji-block { flex-direction: column; align-items: center; text-align: center; }
+
+      /* stats */
+      .stat-label { text-align: center; }
+
+      /* menu */
+      .menu-header { flex-direction: column; align-items: center; text-align: center; gap: 1.2rem; }
+
+      /* catering */
+      .catering-text { text-align: center; }
+      .catering-features { padding-left: 0; list-style: none; }
+      .catering-features li { text-align: center; }
+      .catering-text .btn { align-self: center; display: inline-block; }
+
+      /* img divider */
+      .img-divider { background-attachment: scroll; background-size: cover; background-position: center; }
+      .img-divider-text { text-align: center; }
+
+      /* contact */
+      .contact-inner { text-align: center; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-group label { text-align: left; }
+
+      /* footer */
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-col { text-align: center; }
+      .footer-col h4 { text-align: center; }
+      .hours-table td { text-align: center; }
+      .hours-table td:last-child { text-align: center; }
+      .address-block { align-items: center; }
+      .address-line { justify-content: center; }
+      .address-label { text-align: center; }
+      .address-value { text-align: center; }
+      .footer-contact-row { justify-content: center; flex-direction: column; align-items: center; text-align: center; }
+      .footer-social-btn { justify-content: center; }
+      .footer-bottom { flex-direction: column; gap: 0.4rem; text-align: center; }
+
+      .about-accent { display: none; }
+      .byow-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- no SVG symbol needed — using logo.png directly -->
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#" class="nav-logo" style="display:flex;align-items:center;gap:0.65rem;">
+      <img src="logo.png" width="72" height="36" style="flex-shrink:0;object-fit:contain;" alt="Takashi lotus logo" /><span>Taka<em>shi</em></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about" data-i18n="nav_about">About</a></li>
+      <li><a href="takashi-menu.html" data-i18n="nav_menu">Menu</a></li>
+      <li><a href="#catering" data-i18n="nav_catering">Catering</a></li>
+      <li><a href="#contact" class="btn btn-outline" style="padding:0.5rem 1.2rem;" data-i18n="nav_reserve">Reserve</a></li>
+    </ul>
+    <button class="lang-toggle" onclick="toggleLang()" title="Switch language">
+      <span class="lang-flag" id="lang-flag">🇫🇷</span>
+      <span class="lang-label" id="lang-label">FR</span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" style="background:var(--surface);background-image:url('hero.jpg');background-size:cover;background-position:center;">
+    <div class="hero-grid"></div>
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span data-i18n="hero_eyebrow">Montreal · Est. 2015</span>
+      </div>
+      <h1 class="hero-title">
+        Taka<em>shi</em>
+      </h1>
+      <p class="hero-sub">Sushi &nbsp;·&nbsp; Grill &nbsp;·&nbsp; Tapas</p>
+      <div class="hero-actions">
+        <a href="takashi-menu.html" class="btn btn-primary" data-i18n="hero_cta1">Explore the Menu</a>
+        <a href="#contact" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.45);" data-i18n="hero_cta2">Make a Reservation</a>
+      </div>
+    </div>
+    <div class="scroll-hint" data-i18n="hero_scroll">Scroll</div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <!-- duplicated for seamless loop -->
+      <span class="marquee-item"><span class="dot"></span>Handmade Sushi Rolls</span>
+      <span class="marquee-item"><span class="dot"></span>Bring Your Own Wine</span>
+      <span class="marquee-item"><span class="dot"></span>Grill &amp; Tapas</span>
+      <span class="marquee-item"><span class="dot"></span>Private Catering Events</span>
+      <span class="marquee-item"><span class="dot"></span>Montreal, QC</span>
+      <span class="marquee-item"><span class="dot"></span>9+ Years of Excellence</span>
+      <span class="marquee-item"><span class="dot"></span>900+ Sushi Rolls Served</span>
+      <span class="marquee-item"><span class="dot"></span>Delivery Available via UberEats &amp; DoorDash</span>
+      <span class="marquee-item"><span class="dot"></span>Handmade Sushi Rolls</span>
+      <span class="marquee-item"><span class="dot"></span>Bring Your Own Wine</span>
+      <span class="marquee-item"><span class="dot"></span>Grill &amp; Tapas</span>
+      <span class="marquee-item"><span class="dot"></span>Private Catering Events</span>
+      <span class="marquee-item"><span class="dot"></span>Montreal, QC</span>
+      <span class="marquee-item"><span class="dot"></span>9+ Years of Excellence</span>
+      <span class="marquee-item"><span class="dot"></span>900+ Sushi Rolls Served</span>
+      <span class="marquee-item"><span class="dot"></span>Delivery Available via UberEats &amp; DoorDash</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" class="about-section" style="background:var(--bg);padding-top:7rem;">
+    <div class="about-grid">
+      <div class="about-text fade-up">
+        <div class="section-label" data-i18n="about_label">Our Story</div>
+        <h2 data-i18n-html="about_heading">Noble in craft,<br><em>rich in flavour</em></h2>
+        <p style="margin-top:1.6rem;" data-i18n="about_p1">
+          Takashi is a sushi, grill, and tapas restaurant nestled in the heart of Montréal. For over nine years we've been crafting each dish by hand — sourcing the finest ingredients and folding them into bold, memorable flavours.
+        </p>
+        <p data-i18n="about_p2">
+          Our menu spans delicate sushi rolls to flame-kissed grill plates and shareable tapas, all designed for the pleasure of dining together.
+        </p>
+        <a href="takashi-menu.html" class="btn btn-outline" style="display:inline-flex;margin-top:0.8rem;" data-i18n="about_cta">Discover the Menu</a>
+
+        <div class="kanji-block">
+          <div class="kanji-item">
+            <div class="kanji-char">貴</div>
+            <div class="kanji-meaning" data-i18n="kanji_noble">Noble</div>
+          </div>
+          <div style="width:1px;background:var(--border);flex-shrink:0;"></div>
+          <div class="kanji-item">
+            <div class="kanji-char">史</div>
+            <div class="kanji-meaning" data-i18n="kanji_chronicle">Chronicle</div>
+          </div>
+          <div style="padding-left:1rem;display:flex;align-items:center;">
+            <p style="font-size:0.78rem;color:var(--muted);line-height:1.6;margin:0;" data-i18n-html="kanji_text">
+              The name <em style="color:var(--gold);font-style:italic;">Takashi</em> draws from the Japanese kanji for "noble" and "history" — a promise of quality rooted in tradition.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-visual fade-up">
+        <div class="about-img-frame">
+          <img src="sushi_vertical.jpg" alt="Takashi sushi platter" />
+        </div>
+        <div class="about-accent"></div>
+        <div class="byow-badge" data-i18n="byow">Bring Your Own Wine</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-card fade-up">
+        <span class="stat-num" data-target="9">0</span>
+        <div class="stat-label" data-i18n="stat_years">Years in Montreal</div>
+      </div>
+      <div class="stat-card fade-up">
+        <span class="stat-num" data-target="900">0</span>
+        <div class="stat-label" data-i18n="stat_rolls">Sushi Rolls Served Daily</div>
+      </div>
+      <div class="stat-card fade-up">
+        <span class="stat-num" data-target="45">0</span>
+        <div class="stat-label" data-i18n="stat_plates">Plate Varieties</div>
+      </div>
+      <div class="stat-card fade-up">
+        <span class="stat-num" data-target="500">0</span>
+        <div class="stat-label" data-i18n="stat_calories">Avg. Calories / Serving</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <section id="menu" class="menu-section">
+    <div class="menu-header fade-up">
+      <div>
+        <div class="section-label" data-i18n="menu_label">What We Serve</div>
+        <h2 data-i18n-html="menu_heading">A menu crafted<br><em>to be shared</em></h2>
+      </div>
+      <a href="#contact" class="btn btn-outline" data-i18n="menu_reserve">Reserve a Table</a>
+    </div>
+    <div class="menu-cards">
+      <a href="takashi-menu.html#maki" class="menu-card fade-up">
+        <img class="menu-card-img" src="1.jpg" alt="Sushi Rolls" />
+        <div class="menu-card-bg"></div>
+        <div class="menu-card-content">
+          <div class="menu-card-tag" data-i18n="card1_tag">Signature</div>
+          <div class="menu-card-title" data-i18n="card1_title">Sushi Rolls</div>
+          <div class="menu-card-desc" data-i18n="card1_desc">Handmade daily with the freshest catches and premium nori.</div>
+        </div>
+      </a>
+      <a href="takashi-menu.html#mains" class="menu-card fade-up">
+        <img class="menu-card-img" src="2.jpg" alt="Grill" />
+        <div class="menu-card-bg"></div>
+        <div class="menu-card-content">
+          <div class="menu-card-tag" data-i18n="card2_tag">Hot & Bold</div>
+          <div class="menu-card-title" data-i18n="card2_title">Grill</div>
+          <div class="menu-card-desc" data-i18n="card2_desc">Fire-kissed meats and seafood with umami-rich marinades.</div>
+        </div>
+      </a>
+      <a href="takashi-menu.html#tapas" class="menu-card fade-up">
+        <img class="menu-card-img" src="3.jpg" alt="Tapas" />
+        <div class="menu-card-bg"></div>
+        <div class="menu-card-content">
+          <div class="menu-card-tag" data-i18n="card3_tag">Share & Savour</div>
+          <div class="menu-card-title" data-i18n="card3_title">Tapas</div>
+          <div class="menu-card-desc" data-i18n="card3_desc">Small plates made for the table — layered flavours, big impact.</div>
+        </div>
+      </a>
+    </div>
+    <div style="text-align:center;">
+      <a href="takashi-menu.html" class="btn btn-outline" data-i18n="menu_full">View Full Menu →</a>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+
+  <!-- CATERING -->
+  <!-- SEPARATOR -->
+  <div style="padding:1rem 5vw;background:var(--bg);">
+    <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:2rem;">
+      <div style="flex:1;height:2px;background:linear-gradient(to right,transparent,rgba(204,119,204,0.55));border-radius:2px;"></div>
+      <img src="logo.png" alt="" style="width:72px;opacity:0.75;filter:drop-shadow(0 2px 8px rgba(204,119,204,0.35));" />
+      <div style="flex:1;height:2px;background:linear-gradient(to left,transparent,rgba(204,119,204,0.55));border-radius:2px;"></div>
+    </div>
+  </div>
+
+  <section id="catering" class="catering-section">
+    <div class="catering-inner">
+      <div class="catering-text fade-up">
+        <div class="section-label" data-i18n="catering_label">Private Events</div>
+        <h2 data-i18n-html="catering_heading">Takashi at<br><em>your event</em></h2>
+        <p style="margin-top:1.6rem;" data-i18n="catering_p">
+          From intimate gatherings to corporate celebrations, we bring the full Takashi experience to you. Our catering team crafts custom menus tailored to your guests and occasion.
+        </p>
+        <ul class="catering-features">
+          <li data-i18n="catering_li1">Sushi platters &amp; custom rolls</li>
+          <li data-i18n="catering_li2">Live grill stations</li>
+          <li data-i18n="catering_li3">Tapas spread for large groups</li>
+          <li data-i18n="catering_li4">Fully custom menus on request</li>
+          <li data-i18n="catering_li5">On-site chef &amp; service team</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary" data-i18n="catering_cta">Enquire About Catering</a>
+      </div>
+      <div class="catering-visual fade-up">
+        <div class="catering-tile">
+          <img src="4.jpg" alt="Catering spread" />
+        </div>
+        <div class="catering-tile">
+          <img src="5.jpg" alt="Live station" />
+        </div>
+        <div class="catering-tile">
+          <img src="6.jpg" alt="Tapas boards" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIVIDER BANNER -->
+  <div class="img-divider">
+    <div class="img-divider-overlay"></div>
+    <div class="img-divider-text">
+      <span>5320 rue Jean-Talon Est. · Montréal</span>
+      <h3 data-i18n-html="divider_heading">Where every meal<br>becomes a <em>memory</em></h3>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact-section">
+    <div class="contact-inner">
+      <div style="display:flex;justify-content:center;margin-bottom:1.5rem;">
+        <img src="logo.png" width="80" alt="" style="object-fit:contain;" />
+      </div>
+      <div class="section-label" style="justify-content:center;" data-i18n="contact_label">Get in Touch</div>
+      <h2 data-i18n-html="contact_heading">Let's make your<br><em>meal unforgettable</em></h2>
+      <p style="margin-top:1rem;" data-i18n="contact_sub">Reserve a table, ask about catering, or just say hello.</p>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name" data-i18n="form_name">Name</label>
+            <input type="text" id="name" data-i18n-placeholder="form_name_ph" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email" data-i18n="form_email">Email</label>
+            <input type="email" id="email" data-i18n-placeholder="form_email_ph" placeholder="your@email.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="phone" data-i18n="form_phone">Phone</label>
+          <input type="tel" id="phone" placeholder="+1 514 000 0000" />
+        </div>
+        <div class="form-group">
+          <label for="message" data-i18n="form_message">Message</label>
+          <textarea id="message" data-i18n-placeholder="form_msg_ph" placeholder="Tell us about your plans — date, party size, any special requests..." required></textarea>
+        </div>
+        <div class="form-submit" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <button type="submit" class="btn btn-primary" data-i18n="form_wa">Send via WhatsApp &nbsp;→</button>
+          <button type="button" class="btn btn-outline btn-email" onclick="sendEmail()" data-i18n="form_email_btn">Send via Email &nbsp;→</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+
+      <!-- Hours -->
+      <div class="footer-col">
+        <h4 data-i18n="footer_hours">Opening Hours</h4>
+        <table class="hours-table">
+          <tbody>
+            <tr class="closed"><td data-i18n="footer_mon">Monday</td><td data-i18n="footer_closed">Closed</td></tr>
+            <tr><td data-i18n="footer_tue">Tuesday</td><td>17h – 21h</td></tr>
+            <tr><td data-i18n="footer_wed">Wednesday</td><td>11:30h – 14h / 17h – 21h</td></tr>
+            <tr><td data-i18n="footer_thu">Thursday</td><td>11:30h – 14h / 17h – 21h</td></tr>
+            <tr><td data-i18n="footer_fri">Friday</td><td>11:30h – 14h / 17h – 22h</td></tr>
+            <tr><td data-i18n="footer_sat">Saturday</td><td>17h – 22h</td></tr>
+            <tr class="closed"><td data-i18n="footer_sun">Sunday</td><td data-i18n="footer_closed2">Closed</td></tr>
+          </tbody>
+        </table>
+        <h4 style="margin-top:1.6rem;" data-i18n="footer_order">Order Online</h4>
+        <div style="display:flex;gap:0.6rem;margin-top:0.8rem;flex-wrap:wrap;justify-content:center;">
+          <a href="https://www.ubereats.com/ca/store/takashi-sushi-grill-%26-tapas/yaKzhbqSQLSXffmA-gwMLg" target="_blank" class="delivery-badge uber" style="border-radius:20px;font-size:0.72rem;padding:0.4rem 1rem;">UberEats</a>
+          <a href="https://www.doordash.com/en-CA/store/takashi-sushi-grill-&-tapas-2512905/?srsltid=AfmBOooj-fTG63zOFlog-OLxDatKJ0y_aMn93e2dKj9k0JNo48ZdpH0D" target="_blank" class="delivery-badge doordash" style="border-radius:20px;font-size:0.72rem;padding:0.4rem 1rem;">DoorDash</a>
+        </div>
+      </div>
+
+      <!-- Location -->
+      <div class="footer-col">
+        <h4 data-i18n="footer_findus">Find Us</h4>
+
+        <!-- Contact rows -->
+        <div style="display:flex;flex-direction:column;gap:1.1rem;margin-bottom:1.8rem;">
+          <div class="footer-contact-row" style="display:flex;align-items:center;gap:1rem;">
+            <div class="footer-contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="16" height="16"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            </div>
+            <div>
+              <div class="address-label" data-i18n="footer_address_label">Address</div>
+              <div class="address-value">5320 rue Jean-Talon Est., Montréal, QC</div>
+            </div>
+          </div>
+          <div class="footer-contact-row" style="display:flex;align-items:center;gap:1rem;">
+            <div class="footer-contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="16" height="16"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.02 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="address-label" data-i18n="footer_phone_label">Phone</div>
+              <div class="address-value"><a href="tel:+15147288886" style="color:var(--muted);text-decoration:none;">+1 514-728-8886</a></div>
+            </div>
+          </div>
+          <div class="footer-contact-row" style="display:flex;align-items:center;gap:1rem;">
+            <div class="footer-contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="16" height="16"><path d="M4 4h16v16H4z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="address-label" data-i18n="footer_email_label">Email</div>
+              <div class="address-value"><a href="mailto:info@takashi.ca" style="color:var(--muted);text-decoration:none;">info@takashi.ca</a></div>
+            </div>
+          </div>
+          <div class="footer-contact-row" style="display:flex;align-items:center;gap:1rem;">
+            <div class="footer-contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="16" height="16"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+            </div>
+            <div>
+              <div class="address-label" data-i18n="footer_policy_label">Policy</div>
+              <div class="address-value" data-i18n="footer_byow">Bring Your Own Wine</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social + directions -->
+        <div style="display:flex;align-items:center;justify-content:center;padding-top:1.2rem;border-top:1px solid var(--border);">
+          <div style="display:flex;gap:0.6rem;">
+            <a href="https://instagram.com/restaurant_takashi/" target="_blank" class="footer-social-btn" title="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="16" height="16"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              <span data-i18n="footer_instagram">Instagram</span>
+            </a>
+            <a href="https://www.facebook.com/takashicanada/" target="_blank" class="footer-social-btn" title="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="16" height="16"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+              <span data-i18n="footer_facebook">Facebook</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map -->
+      <div class="footer-col" style="display:flex;flex-direction:column;">
+        <h4 data-i18n="footer_location">Location</h4>
+        <div style="flex:1;min-height:260px;border-radius:6px;overflow:hidden;border:1px solid var(--border);">
+          <iframe
+            src="https://maps.google.com/maps?q=5320+rue+Jean-Talon+Est+Montreal+QC&output=embed&z=15"
+            width="100%" height="100%" style="display:block;border:0;min-height:260px;" allowfullscreen loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" title="Takashi location"></iframe>
+        </div>
+        <a href="https://maps.google.com/?q=5320+Jean-Talon+Est+Montreal" target="_blank" class="btn btn-outline" style="margin-top:0.9rem;display:inline-block;padding:0.5rem 1rem;font-size:0.68rem;" data-i18n="footer_directions">Get Directions →</a>
+      </div>
+
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="footer_copyright">© 2026 Takashi Restaurant · Montréal, QC</span>
+      <span>5320 rue Jean-Talon Est. · +1 514-728-8886</span>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/15148271767" target="_blank" class="wa-float" aria-label="Chat on WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30">
+      <!-- Speech bubble body -->
+      <path fill="#fff" d="M16 2C8.268 2 2 8.268 2 16c0 2.478.675 4.8 1.85 6.788L2 30l7.424-1.822A13.94 13.94 0 0016 30c7.732 0 14-6.268 14-14S23.732 2 16 2z"/>
+      <!-- Phone handset -->
+      <path fill="#25D366" d="M21.937 19.16c-.306-.153-1.81-.894-2.09-.995-.28-.102-.484-.153-.688.153-.203.306-.79.995-.968 1.2-.178.204-.357.23-.663.077-.306-.154-1.29-.475-2.458-1.515-.908-.81-1.52-1.81-1.699-2.116-.178-.306-.019-.47.134-.623.137-.136.306-.357.459-.535.153-.179.204-.306.306-.51.102-.204.051-.382-.026-.535-.077-.153-.688-1.66-.943-2.272-.248-.597-.5-.516-.688-.526l-.586-.01c-.204 0-.535.077-.815.382-.28.306-1.07 1.045-1.07 2.549s1.096 2.957 1.249 3.161c.153.204 2.157 3.293 5.228 4.618.731.316 1.302.504 1.746.645.734.233 1.402.2 1.93.121.589-.088 1.81-.74 2.065-1.455.255-.714.255-1.327.178-1.455-.076-.128-.28-.204-.586-.357z"/>
+    </svg>
+  </a>
+
+  <script>
+    // Sticky nav
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Intersection observer for fade-up
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+    // Animated counters
+    const countObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        const target = parseInt(el.dataset.target);
+        const suffix = target >= 900 ? '+' : target >= 45 ? '+' : target >= 9 ? '+' : '';
+        const dur = 1400;
+        const step = Math.ceil(target / (dur / 16));
+        let cur = 0;
+        const timer = setInterval(() => {
+          cur = Math.min(cur + step, target);
+          el.textContent = cur.toLocaleString() + suffix;
+          if (cur >= target) clearInterval(timer);
+        }, 16);
+        countObs.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('[data-target]').forEach(el => countObs.observe(el));
+
+    // Form submit
+    function handleSubmit(e) {
+      e.preventDefault();
+      const name    = document.getElementById('name').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const phone   = document.getElementById('phone').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      const text = [
+        '👋 Hello Takashi!',
+        '',
+        `Name: ${name}`,
+        email   ? `Email: ${email}`   : '',
+        phone   ? `Phone: ${phone}`   : '',
+        '',
+        message
+      ].filter(l => l !== undefined && !(l === '' && !message)).join('\n');
+
+      const waNumber = '15148271767';
+      const waURL = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+      window.open(waURL, '_blank');
+    }
+
+    // ── TRANSLATIONS ──
+    let currentLang = 'fr';
+
+    const translations = {
+      en: {
+        nav_about:'About', nav_menu:'Menu', nav_catering:'Catering', nav_reserve:'Reserve',
+        hero_eyebrow:'Montreal · Est. 2015', hero_cta1:'Explore the Menu', hero_cta2:'Make a Reservation', hero_scroll:'Scroll',
+        about_label:'Our Story',
+        about_heading:'Noble in craft,<br><em>rich in flavour</em>',
+        about_p1:'Takashi is a sushi, grill, and tapas restaurant nestled in the heart of Montréal. For over nine years we\'ve been crafting each dish by hand — sourcing the finest ingredients and folding them into bold, memorable flavours.',
+        about_p2:'Our menu spans delicate sushi rolls to flame-kissed grill plates and shareable tapas, all designed for the pleasure of dining together.',
+        about_cta:'Discover the Menu',
+        kanji_noble:'Noble', kanji_chronicle:'Chronicle',
+        kanji_text:'The name <em style="color:var(--gold);font-style:italic;">Takashi</em> draws from the Japanese kanji for "noble" and "history" — a promise of quality rooted in tradition.',
+        byow:'Bring Your Own Wine',
+        stat_years:'Years in Montreal', stat_rolls:'Sushi Rolls Served Daily', stat_plates:'Plate Varieties', stat_calories:'Avg. Calories / Serving',
+        menu_label:'What We Serve',
+        menu_heading:'A menu crafted<br><em>to be shared</em>',
+        menu_reserve:'Reserve a Table',
+        card1_tag:'Signature', card1_title:'Sushi Rolls', card1_desc:'Handmade daily with the freshest catches and premium nori.',
+        card2_tag:'Hot & Bold', card2_title:'Grill', card2_desc:'Fire-kissed meats and seafood with umami-rich marinades.',
+        card3_tag:'Share & Savour', card3_title:'Tapas', card3_desc:'Small plates made for the table — layered flavours, big impact.',
+        menu_full:'View Full Menu →',
+        catering_label:'Private Events',
+        catering_heading:'Takashi at<br><em>your event</em>',
+        catering_p:'From intimate gatherings to corporate celebrations, we bring the full Takashi experience to you. Our catering team crafts custom menus tailored to your guests and occasion.',
+        catering_li1:'Sushi platters & custom rolls', catering_li2:'Live grill stations', catering_li3:'Tapas spread for large groups', catering_li4:'Fully custom menus on request', catering_li5:'On-site chef & service team',
+        catering_cta:'Enquire About Catering',
+        divider_heading:'Where every meal<br>becomes a <em>memory</em>',
+        contact_label:'Get in Touch',
+        contact_heading:'Let\'s make your<br><em>meal unforgettable</em>',
+        contact_sub:'Reserve a table, ask about catering, or just say hello.',
+        form_name:'Name', form_email:'Email', form_phone:'Phone', form_message:'Message',
+        form_name_ph:'Your name', form_email_ph:'your@email.com', form_phone_ph:'+1 514 000 0000',
+        form_msg_ph:'Tell us about your plans — date, party size, any special requests...',
+        form_wa:'Send via WhatsApp  →', form_email_btn:'Send via Email  →',
+        footer_hours:'Opening Hours',
+        footer_mon:'Monday', footer_tue:'Tuesday', footer_wed:'Wednesday', footer_thu:'Thursday', footer_fri:'Friday', footer_sat:'Saturday', footer_sun:'Sunday',
+        footer_closed:'Closed', footer_closed2:'Closed',
+        footer_order:'Order Online', footer_findus:'Find Us',
+        footer_address_label:'Address', footer_phone_label:'Phone', footer_email_label:'Email', footer_policy_label:'Policy',
+        footer_byow:'Bring Your Own Wine',
+        footer_instagram:'Instagram', footer_facebook:'Facebook',
+        footer_directions:'Get Directions →', footer_location:'Location',
+        footer_copyright:'© 2026 Takashi Restaurant · Montréal, QC',
+        marquee: ['Handmade Sushi Rolls','Bring Your Own Wine','Grill & Tapas','Private Catering Events','Montreal, QC','9+ Years of Excellence','900+ Sushi Rolls Served','Delivery Available via UberEats & DoorDash'],
+      },
+      fr: {
+        nav_about:'À Propos', nav_menu:'Menu', nav_catering:'Traiteur', nav_reserve:'Réserver',
+        hero_eyebrow:'Montréal · Est. 2015', hero_cta1:'Explorer le Menu', hero_cta2:'Réserver une Table', hero_scroll:'Défiler',
+        about_label:'Notre Histoire',
+        about_heading:'Noble dans l\'art,<br><em>riche en saveurs</em>',
+        about_p1:'Takashi est un restaurant de sushi, grill et tapas niché au cœur de Montréal. Depuis plus de neuf ans, nous préparons chaque plat à la main — en sélectionnant les meilleurs ingrédients pour créer des saveurs audacieuses et mémorables.',
+        about_p2:'Notre menu va des délicats rouleaux de sushi aux assiettes de grill flambées et aux tapas à partager, tous conçus pour le plaisir de dîner ensemble.',
+        about_cta:'Découvrir le Menu',
+        kanji_noble:'Noble', kanji_chronicle:'Histoire',
+        kanji_text:'Le nom <em style="color:var(--gold);font-style:italic;">Takashi</em> tire son origine des kanjis japonais signifiant « noble » et « histoire » — une promesse de qualité ancrée dans la tradition.',
+        byow:'Apportez Votre Vin',
+        stat_years:'Ans à Montréal', stat_rolls:'Rouleaux Servis par Jour', stat_plates:'Variétés de Plats', stat_calories:'Cal. Moy. / Portion',
+        menu_label:'Notre Offre',
+        menu_heading:'Un menu créé<br><em>pour être partagé</em>',
+        menu_reserve:'Réserver une Table',
+        card1_tag:'Signature', card1_title:'Rouleaux de Sushi', card1_desc:'Faits à la main chaque jour avec les meilleurs poissons et du nori de qualité.',
+        card2_tag:'Chaud & Audacieux', card2_title:'Grill', card2_desc:'Viandes et fruits de mer grillés avec des marinades riches en umami.',
+        card3_tag:'Partager & Savourer', card3_title:'Tapas', card3_desc:'Petites assiettes faites pour la table — saveurs superposées, grand impact.',
+        menu_full:'Voir le Menu Complet →',
+        catering_label:'Événements Privés',
+        catering_heading:'Takashi à<br><em>votre événement</em>',
+        catering_p:'Des rassemblements intimes aux célébrations d\'entreprise, nous vous apportons l\'expérience Takashi. Notre équipe de traiteur compose des menus personnalisés adaptés à vos invités et à l\'occasion.',
+        catering_li1:'Plateaux de sushi & rouleaux personnalisés', catering_li2:'Stations de grill en direct', catering_li3:'Tapas pour grands groupes', catering_li4:'Menus entièrement personnalisés sur demande', catering_li5:'Chef et équipe de service sur place',
+        catering_cta:'Demande de Traiteur',
+        divider_heading:'Où chaque repas<br>devient un <em>souvenir</em>',
+        contact_label:'Contactez-Nous',
+        contact_heading:'Rendons votre<br><em>repas inoubliable</em>',
+        contact_sub:'Réservez une table, renseignez-vous sur le traiteur, ou dites simplement bonjour.',
+        form_name:'Nom', form_email:'Courriel', form_phone:'Téléphone', form_message:'Message',
+        form_name_ph:'Votre nom', form_email_ph:'votre@courriel.com', form_phone_ph:'+1 514 000 0000',
+        form_msg_ph:'Parlez-nous de vos plans — date, nombre d\'invités, demandes spéciales...',
+        form_wa:'Envoyer via WhatsApp  →', form_email_btn:'Envoyer par Courriel  →',
+        footer_hours:'Heures d\'Ouverture',
+        footer_mon:'Lundi', footer_tue:'Mardi', footer_wed:'Mercredi', footer_thu:'Jeudi', footer_fri:'Vendredi', footer_sat:'Samedi', footer_sun:'Dimanche',
+        footer_closed:'Fermé', footer_closed2:'Fermé',
+        footer_order:'Commander en Ligne', footer_findus:'Nous Trouver',
+        footer_address_label:'Adresse', footer_phone_label:'Téléphone', footer_email_label:'Courriel', footer_policy_label:'Politique',
+        footer_byow:'Apportez Votre Vin',
+        footer_instagram:'Instagram', footer_facebook:'Facebook',
+        footer_directions:'Itinéraire →', footer_location:'Localisation',
+        footer_copyright:'© 2026 Restaurant Takashi · Montréal, QC',
+        marquee: ['Rouleaux de Sushi Faits Main','Apportez Votre Vin','Grill & Tapas','Événements Privés','Montréal, QC','9+ Ans d\'Excellence','900+ Rouleaux Servis','Livraison via UberEats & DoorDash'],
+      }
+    };
+
+    function setLang(lang) {
+      currentLang = lang;
+      const t = translations[lang];
+      // text nodes
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        if (t[el.dataset.i18n] !== undefined) el.textContent = t[el.dataset.i18n];
+      });
+      // html nodes
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        if (t[el.dataset.i18nHtml] !== undefined) el.innerHTML = t[el.dataset.i18nHtml];
+      });
+      // placeholders
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        if (t[el.dataset.i18nPlaceholder] !== undefined) el.placeholder = t[el.dataset.i18nPlaceholder];
+      });
+      // marquee
+      const items = t.marquee;
+      const doubled = [...items, ...items];
+      document.querySelector('.marquee-track').innerHTML = doubled
+        .map(txt => `<span class="marquee-item"><span class="dot"></span>${txt}</span>`)
+        .join('');
+      // toggle button
+      document.getElementById('lang-flag').textContent = lang === 'en' ? '🇫🇷' : '🇬🇧';
+      document.getElementById('lang-label').textContent = lang === 'en' ? 'FR' : 'EN';
+      document.documentElement.lang = lang;
+    }
+
+    function toggleLang() {
+      setLang(currentLang === 'en' ? 'fr' : 'en');
+    }
+
+    setLang('fr');
+
+    // ── EmailJS config — replace these three values with your own ──
+    const EMAILJS_PUBLIC_KEY  = 'vHcwzpLII444C2H__';
+    const EMAILJS_SERVICE_ID  = 'service_on6gi33';
+    const EMAILJS_TEMPLATE_ID = 'template_p659kua';
+
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+    function sendEmail() {
+      const name    = document.getElementById('name').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const phone   = document.getElementById('phone').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !message) {
+        alert('Please fill in your name and message before sending.');
+        return;
+      }
+
+      const btn = document.querySelector('.btn-email');
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+
+      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        from_name: name,
+        from_email: email || '(not provided)',
+        phone:     phone || '(not provided)',
+        message:   message,
+      }).then(() => {
+        btn.textContent = 'Sent ✓';
+        btn.style.borderColor = '#06c167';
+        btn.style.color = '#06c167';
+      }).catch(() => {
+        btn.textContent = 'Send via Email →';
+        btn.disabled = false;
+        alert('Could not send email. Please try again or contact us directly at info@takashi.ca');
+      });
+    }
+  </script>
+</body>
+</html>
