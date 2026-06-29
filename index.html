@@ -1340,7 +1340,7 @@
   </footer>
 
   <!-- FLOATING WHATSAPP BUTTON -->
-  <a href="https://wa.me/15148271767" target="_blank" class="wa-float" aria-label="Chat on WhatsApp">
+  <a href="https://wa.me/15147288886" target="_blank" class="wa-float" aria-label="Chat on WhatsApp">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30">
       <!-- Speech bubble body -->
       <path fill="#fff" d="M16 2C8.268 2 2 8.268 2 16c0 2.478.675 4.8 1.85 6.788L2 30l7.424-1.822A13.94 13.94 0 0016 30c7.732 0 14-6.268 14-14S23.732 2 16 2z"/>
@@ -1396,7 +1396,7 @@
       const message = document.getElementById('message').value.trim();
 
       const text = [
-        '👋 Hello Takashi!',
+        'Hello Takashi!',
         '',
         `Name: ${name}`,
         email   ? `Email: ${email}`   : '',
@@ -1405,7 +1405,7 @@
         message
       ].filter(l => l !== undefined && !(l === '' && !message)).join('\n');
 
-      const waNumber = '15148271767';
+      const waNumber = '15147288886';
       const waURL = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
       window.open(waURL, '_blank');
     }
